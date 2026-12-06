@@ -2,8 +2,9 @@ name: Daily Koyomi Post
 
 on:
   schedule:
-    # 毎日 00:00 JST = 15:00 UTC
-    - cron: '0 15 * * *'
+    # 毎日 00:23 JST = 15:23 UTC
+    # 毎時 0 分は GitHub Actions の schedule が混み、起動が何時間も遅れるので、0 分を避けている
+    - cron: '23 15 * * *'
   workflow_dispatch:  # 手動実行用
 
 jobs:
